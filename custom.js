@@ -143,40 +143,97 @@
     var wrap = document.getElementById("wlivWrap");
     if (!video || !wrap) return;
 
-    var introDone = false;
-    var isVisible = false;
-    var hasPlayed = false;
+    // Enforce muted & inline attributes before any playback attempt (required by Android/iOS)
+    video.muted = true;
+    video.defaultMuted = true;
+    video.playsInline = true;
+    video.setAttribute("muted", "");
+    video.setAttribute("playsinline", "");
+    video.setAttribute("webkit-playsinline", "");
 
-    function tryPlay() {
-        if (hasPlayed || !introDone || !isVisible) return;
-        hasPlayed = true;
-        var p = video.play();
-        if (p && p.catch) {
-            p.catch(function () {
-                hasPlayed = false;
-                document.addEventListener("touchstart", function once() {
-                    video.play().catch(function () {});
-                    document.removeEventListener("touchstart", once);
-                }, { once: true });
+    var introDone = false;
+    var isVisible = true;
+    var interactionEvents = ["touchstart", "click", "scroll"];
+
+    function isInViewport() {
+        var rect = wrap.getBoundingClientRect();
+        var vh = window.innerHeight || document.documentElement.clientHeight || 800;
+        return rect.bottom > 0 && rect.top < vh;
+    }
+
+    function cleanupInteractionListeners() {
+        interactionEvents.forEach(function (ev) {
+            document.removeEventListener(ev, onUserRetry);
+        });
+        document.removeEventListener("visibilitychange", onVisibilityRetry);
+    }
+
+    function attemptPlay() {
+        if (!introDone) return;
+        if (!isVisible && !isInViewport()) return;
+        if (!video.paused && !video.ended && video.readyState >= 2) return;
+
+        video.muted = true;
+        video.defaultMuted = true;
+        video.playsInline = true;
+
+        var playPromise;
+        try {
+            playPromise = video.play();
+        } catch (err) {
+            return;
+        }
+        if (playPromise && typeof playPromise.then === "function") {
+            playPromise.then(function () {
+                cleanupInteractionListeners();
+            }).catch(function () {
+                // Fallback handled by interaction/canplay listeners and matching poster image
             });
         }
     }
 
+    function onUserRetry() {
+        attemptPlay();
+    }
+
+    function onVisibilityRetry() {
+        if (!document.hidden) attemptPlay();
+    }
+
     window.addEventListener("webgencyIntroDone", function () {
         introDone = true;
-        tryPlay();
+        attemptPlay();
     });
+
+    // If envelope is tapped before buffered, ensure browser starts fetching immediately
+    var overlay = document.getElementById("weiOverlay");
+    if (overlay) {
+        overlay.addEventListener("click", function () {
+            video.muted = true;
+            video.defaultMuted = true;
+            if (video.readyState === 0) {
+                try { video.load(); } catch (err) {}
+            }
+        }, { once: true });
+    }
+
+    video.addEventListener("loadeddata", attemptPlay);
+    video.addEventListener("canplay", attemptPlay);
+    video.addEventListener("playing", cleanupInteractionListeners);
+
+    interactionEvents.forEach(function (ev) {
+        document.addEventListener(ev, onUserRetry, { passive: true });
+    });
+    document.addEventListener("visibilitychange", onVisibilityRetry);
 
     if ("IntersectionObserver" in window) {
         var obs = new IntersectionObserver(function (entries) {
             entries.forEach(function (entry) {
                 isVisible = entry.isIntersecting;
-                if (isVisible) tryPlay();
+                if (isVisible) attemptPlay();
             });
-        }, { threshold: 0.2 });
+        }, { threshold: 0.05 });
         obs.observe(wrap);
-    } else {
-        isVisible = true;
     }
 })();
 
