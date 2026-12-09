@@ -14,6 +14,7 @@
 (function () {
     "use strict";
     var overlay = document.getElementById("weiOverlay");
+    var tapWrap = document.getElementById("weiTapWrap");
     var videoWrap = document.getElementById("weiVideoWrap");
     var envVideo = document.getElementById("weiVideo");
     var audio = document.getElementById("weiAudio");
@@ -21,47 +22,118 @@
     var iconPause = document.getElementById("weiIconPause");
     var iconPlay = document.getElementById("weiIconPlay");
     var opened = false;
+    var videoShown = false;
     var introDoneDispatched = false;
+    var stallTimer = null;
 
     if (!overlay || !videoWrap || !envVideo || !audio || !audioBtn) return;
+
+    // Keep hero section hidden behind opaque overlay until envelope video completes
+    document.documentElement.classList.add("wei-intro-pending");
+
+    envVideo.muted = true;
+    envVideo.defaultMuted = true;
+    envVideo.playsInline = true;
+    envVideo.setAttribute("muted", "");
+    envVideo.setAttribute("playsinline", "");
+    envVideo.setAttribute("webkit-playsinline", "");
 
     function setAudioIcons(isPlaying) {
         if (iconPause) iconPause.style.display = isPlaying ? "block" : "none";
         if (iconPlay) iconPlay.style.display = isPlaying ? "none" : "block";
     }
 
+    function clearStallTimer() {
+        if (stallTimer) {
+            clearTimeout(stallTimer);
+            stallTimer = null;
+        }
+    }
+
+    function revealVideoLayer() {
+        if (videoShown || introDoneDispatched) return;
+        videoShown = true;
+        // Overlay stays opaque underneath (z-index 99999) so hero can never bleed through
+        videoWrap.classList.add("wei-video-in");
+    }
+
     function finishIntro() {
         if (introDoneDispatched) return;
         introDoneDispatched = true;
+        clearStallTimer();
+
+        // Reveal hero section behind opaque videoWrap just before videoWrap dissolves out
+        document.documentElement.classList.remove("wei-intro-pending");
+        overlay.style.display = "none";
+
         window.dispatchEvent(new Event("webgencyIntroDone"));
-        videoWrap.classList.remove("wei-video-in");
-        videoWrap.classList.add("wei-video-out");
-        setTimeout(function () {
+
+        if (videoShown) {
+            videoWrap.classList.remove("wei-video-in");
+            videoWrap.classList.add("wei-video-out");
+            setTimeout(function () {
+                videoWrap.style.display = "none";
+            }, 1450);
+        } else {
             videoWrap.style.display = "none";
-        }, 1400);
+        }
     }
 
-    function playEnvelopeVideo() {
-        videoWrap.classList.add("wei-video-in");
-        requestAnimationFrame(function () {
-            var p = envVideo.play();
-            if (p && p.catch) {
-                p.catch(function () {
-                    setTimeout(finishIntro, 600);
-                });
-            }
-        });
+    function resetStallWatchdog(ms) {
+        clearStallTimer();
+        stallTimer = setTimeout(finishIntro, ms);
+    }
+
+    function onFirstFrameRendered() {
+        if (videoShown || introDoneDispatched) return;
+        revealVideoLayer();
+        // Once first frame renders, give full 8.2s video ample time to emit `ended`
+        resetStallWatchdog(12000);
+    }
+
+    function startEnvelopePlayback() {
+        if (introDoneDispatched) return;
+        envVideo.muted = true;
+        envVideo.defaultMuted = true;
+        envVideo.playsInline = true;
+
+        // Only initiate load if browser hasn't started fetching yet
+        if (envVideo.networkState === 0 || envVideo.networkState === 3) {
+            try { envVideo.load(); } catch (err) {}
+        }
+
+        var playPromise;
+        try {
+            playPromise = envVideo.play();
+        } catch (err) {
+            finishIntro();
+            return;
+        }
+
+        if (playPromise && typeof playPromise.then === "function") {
+            playPromise.then(function () {
+                if (typeof envVideo.requestVideoFrameCallback === "function") {
+                    envVideo.requestVideoFrameCallback(onFirstFrameRendered);
+                } else if (envVideo.readyState >= 2 && !envVideo.paused) {
+                    requestAnimationFrame(onFirstFrameRendered);
+                }
+            }).catch(function () {
+                // If playback is blocked (e.g. Low Power Mode), reveal hero cleanly without flashing
+                setTimeout(finishIntro, 350);
+            });
+        }
     }
 
     function openEnvelope() {
         if (opened) return;
         opened = true;
 
-        overlay.style.opacity = "0";
+        // Prevent repeated taps from interrupting the sequence while keeping overlay 100% opaque
         overlay.style.pointerEvents = "none";
-        setTimeout(function () {
-            overlay.style.display = "none";
-        }, 1400);
+        overlay.setAttribute("aria-disabled", "true");
+        if (tapWrap) {
+            tapWrap.style.opacity = "0";
+        }
 
         audio.volume = 1;
         var audioPromise = audio.play();
@@ -78,31 +150,42 @@
         audioBtn.style.visibility = "visible";
         audioBtn.style.opacity = "1";
 
-        if (envVideo.readyState >= 2) {
-            playEnvelopeVideo();
-        } else {
-            envVideo.addEventListener("loadeddata", playEnvelopeVideo, { once: true });
-            envVideo.load();
-        }
+        // Start playback synchronously inside the tap so iPhone Safari immediately buffers & decodes
+        startEnvelopePlayback();
 
-        // Safety fallback in case video playback stalls on mobile low-power mode
-        setTimeout(finishIntro, 5500);
+        // Graceful stall fallback if slow network prevents buffering
+        resetStallWatchdog(14000);
     }
 
     overlay.addEventListener("click", openEnvelope);
     overlay.addEventListener("keydown", function (evt) {
+        if (opened) return;
         if (evt.key === "Enter" || evt.key === " ") {
             evt.preventDefault();
             openEnvelope();
         }
     });
 
-    envVideo.addEventListener("timeupdate", function () {
-        if (envVideo.duration && envVideo.currentTime >= envVideo.duration - 0.8) {
-            finishIntro();
+    envVideo.addEventListener("playing", function () {
+        if (opened && !videoShown) {
+            if (typeof envVideo.requestVideoFrameCallback === "function") {
+                envVideo.requestVideoFrameCallback(onFirstFrameRendered);
+            } else {
+                requestAnimationFrame(onFirstFrameRendered);
+            }
         }
     });
-    envVideo.addEventListener("ended", finishIntro);
+
+    envVideo.addEventListener("timeupdate", function () {
+        if (opened && !videoShown && envVideo.currentTime > 0) {
+            onFirstFrameRendered();
+        }
+    });
+
+    envVideo.addEventListener("ended", finishIntro, { once: true });
+    envVideo.addEventListener("error", function () {
+        if (opened) finishIntro();
+    }, { once: true });
 
     function toggleAudio() {
         if (audio.paused) {
@@ -131,7 +214,9 @@
     });
 
     envVideo.preload = "auto";
-    envVideo.load();
+    if (envVideo.readyState === 0 && envVideo.networkState === 0) {
+        try { envVideo.load(); } catch (err) {}
+    }
 })();
 
 /* ============================================================

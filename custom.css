@@ -9,6 +9,11 @@
 /* ============================================================
    ENVELOPE OPENING OVERLAY & AUDIO CONTROLS
    ============================================================ */
+html.wei-intro-pending #rec2684632103 {
+    opacity: 0;
+    pointer-events: none;
+}
+
 #weiOverlay {
                                     position: fixed;
                                     inset: 0;
@@ -21,7 +26,7 @@
                                     cursor: pointer;
                                     -webkit-tap-highlight-color: transparent;
                                     user-select: none;
-                                    transition: opacity 1.4s ease;
+                                    opacity: 1;
                                 }
 
                                 #weiImg {
@@ -46,6 +51,7 @@
                                     border: 1px solid rgba(180, 140, 61, 0.35);
                                     box-shadow: 0 2px 10px rgba(120, 88, 45, 0.12);
                                     animation: weiTapIn 1.2s 0.8s both;
+                                    transition: opacity 0.25s ease;
                                 }
 
                                 @keyframes weiTapIn {
@@ -113,18 +119,22 @@
                                     justify-content: center;
                                     background: #F9F0E0;
                                     opacity: 0;
-                                    transition: opacity 0.8s ease;
+                                    visibility: hidden;
+                                    transition: opacity 0.3s ease;
                                     pointer-events: none;
                                 }
 
                                 #weiVideoWrap.wei-video-in {
                                     opacity: 1;
+                                    visibility: visible;
                                     pointer-events: all;
                                 }
 
                                 #weiVideoWrap.wei-video-out {
                                     opacity: 0;
+                                    visibility: visible;
                                     transition: opacity 1.4s ease;
+                                    pointer-events: none;
                                 }
 
                                 #weiVideo {
