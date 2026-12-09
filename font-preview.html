@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Choose Your Wedding Font | Mohammed Shafiq &amp; Zulaika Wafiya</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com"/>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+    <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Allura&family=Beau+Rivage&family=Carattere&family=Corinthia:wght@400&family=Great+Vibes&family=Imperial+Script&family=Italianno&family=Lavishly+Yours&family=MonteCarlo&family=Ovo&family=Parisienne&family=Petit+Formal+Script&family=Pinyon+Script&family=Rouge+Script&family=Sacramento&display=swap" rel="stylesheet"/>
+    <style>
+        /* Fallback local/Tilda match for Option 1 (Current Invitation Font) */
+        @font-face {
+            font-family: 'ImperialScriptTilda';
+            src: url('https://static.tildacdn.net/tild3662-6132-4065-a162-656631353462/ImperialScript-Regul.woff') format('woff');
+            font-weight: 400;
+            font-style: normal;
+            font-display: swap;
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+
+        html, body {
+            margin: 0;
+            padding: 0;
+            background-color: #fdf4eb;
+            color: #806b43;
+            font-family: 'Ovo', Georgia, serif;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        body {
+            padding-bottom: 112px;
+        }
+
+        .fp-header {
+            max-width: 780px;
+            margin: 0 auto;
+            padding: 36px 20px 22px;
+            text-align: center;
+        }
+
+        .fp-eyebrow {
+            font-size: 12px;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: #a68547;
+            margin-bottom: 8px;
+        }
+
+        .fp-title {
+            font-family: 'Imperial Script', 'ImperialScriptTilda', Georgia, serif;
+            font-weight: 400;
+            font-size: clamp(40px, 9vw, 56px);
+            line-height: 1.15;
+            color: #806b43;
+            margin: 0;
+        }
+
+        .fp-divider {
+            display: block;
+            width: 150px;
+            height: auto;
+            margin: 8px auto 14px;
+        }
+
+        .fp-subtitle {
+            font-size: clamp(15px, 3.6vw, 18px);
+            line-height: 1.5;
+            color: #806b43;
+            max-width: 520px;
+            margin: 0 auto;
+        }
+
+        .fp-grid {
+            max-width: 980px;
+            margin: 8px auto 0;
+            padding: 0 16px;
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 20px;
+        }
+
+        @media screen and (max-width: 720px) {
+            .fp-grid {
+                grid-template-columns: 1fr;
+                gap: 16px;
+                padding: 0 14px;
+            }
+        }
+
+        .fp-card {
+            position: relative;
+            background: linear-gradient(160deg, #fffdf9 0%, #fcf2e4 100%);
+            border: 1px solid rgba(180, 140, 61, 0.34);
+            border-radius: 16px;
+            padding: 20px 18px 22px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            box-shadow: 0 6px 20px rgba(128, 107, 67, 0.06);
+            transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.2s ease, background 0.25s ease;
+        }
+
+        .fp-card:hover {
+            border-color: rgba(166, 133, 71, 0.65);
+            box-shadow: 0 10px 26px rgba(128, 107, 67, 0.11);
+        }
+
+        .fp-card.is-selected {
+            border: 2px solid #b8893a;
+            background: linear-gradient(160deg, #ffffff 0%, #faecd8 100%);
+            box-shadow: 0 12px 30px rgba(166, 133, 71, 0.22), 0 0 0 4px rgba(207, 171, 102, 0.16);
+        }
+
+        .fp-card-head {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid rgba(180, 140, 61, 0.2);
+            margin-bottom: 18px;
+        }
+
+        .fp-meta {
+            text-align: left;
+        }
+
+        .fp-number {
+            font-size: 11px;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: #a68547;
+            display: block;
+            margin-bottom: 2px;
+        }
+
+        .fp-font-name {
+            font-size: 17px;
+            color: #6f5932;
+            font-weight: 400;
+            margin: 0;
+        }
+
+        .fp-badge {
+            font-size: 11px;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            padding: 4px 10px;
+            border-radius: 999px;
+            background: rgba(207, 171, 102, 0.18);
+            border: 1px solid rgba(166, 133, 71, 0.35);
+            color: #7c643b;
+            white-space: nowrap;
+        }
+
+        .fp-preview {
+            width: 100%;
+            min-height: 150px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 8px 6px 14px;
+            color: #a68547;
+        }
+
+        /* Consistent typography scale & line spacing across every font option for fair comparison */
+        .fp-sample-name {
+            font-weight: 400;
+            font-size: clamp(31px, 7.2vw, 38px);
+            line-height: 1.24;
+            color: #a68547;
+            margin: 0;
+            word-break: keep-all;
+        }
+
+        .fp-sample-amp {
+            font-weight: 400;
+            font-size: clamp(22px, 5vw, 26px);
+            line-height: 1.1;
+            color: #b89451;
+            margin: 4px 0;
+        }
+
+        .fp-select-btn {
+            margin-top: 8px;
+            min-width: 156px;
+            height: 42px;
+            padding: 0 22px;
+            border-radius: 999px;
+            border: 1px solid #c9a15a;
+            background: transparent;
+            color: #7c643b;
+            font-family: 'Ovo', Georgia, serif;
+            font-size: 15px;
+            letter-spacing: 0.04em;
+            cursor: pointer;
+            transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+            touch-action: manipulation;
+        }
+
+        .fp-select-btn:hover {
+            background: rgba(207, 171, 102, 0.16);
+        }
+
+        .fp-card.is-selected .fp-select-btn {
+            background: #cfab66;
+            border-color: #b8893a;
+            color: #ffffff;
+            box-shadow: 0 4px 12px rgba(166, 133, 71, 0.28);
+        }
+
+        /* Sticky Bottom Bar */
+        .fp-sticky-bar {
+            position: fixed;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            z-index: 100;
+            background: rgba(253, 244, 235, 0.96);
+            border-top: 1px solid rgba(180, 140, 61, 0.35);
+            box-shadow: 0 -6px 24px rgba(128, 107, 67, 0.12);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            padding: 12px 16px calc(12px + env(safe-area-inset-bottom, 0px));
+        }
+
+        .fp-sticky-inner {
+            max-width: 980px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .fp-selection-summary {
+            font-size: 15px;
+            line-height: 1.35;
+            color: #6f5932;
+            min-width: 0;
+        }
+
+        .fp-selection-label {
+            display: block;
+            font-size: 11px;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: #a68547;
+        }
+
+        .fp-selection-value {
+            font-size: 16px;
+            color: #6f5932;
+            word-break: break-word;
+        }
+
+        .fp-copy-btn {
+            flex: 0 0 auto;
+            height: 44px;
+            padding: 0 22px;
+            border-radius: 999px;
+            border: none;
+            background: #cfab66;
+            color: #ffffff;
+            font-family: 'Ovo', Georgia, serif;
+            font-size: 15px;
+            letter-spacing: 0.04em;
+            cursor: pointer;
+            box-shadow: 0 4px 14px rgba(166, 133, 71, 0.3);
+            transition: background-color 0.2s ease, transform 0.15s ease, opacity 0.2s ease;
+            touch-action: manipulation;
+        }
+
+        .fp-copy-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            box-shadow: none;
+        }
+
+        .fp-copy-btn:not(:disabled):hover {
+            background: #be974d;
+        }
+
+        .fp-copy-btn.is-copied {
+            background: #7c643b;
+        }
+
+        @media screen and (max-width: 520px) {
+            .fp-sticky-inner {
+                flex-direction: column;
+                align-items: stretch;
+                text-align: center;
+                gap: 8px;
+            }
+            .fp-copy-btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="fp-header">
+        <div class="fp-eyebrow">Mohammed Shafiq &amp; Zulaika Wafiya</div>
+        <h1 class="fp-title">Choose Your Wedding Font</h1>
+        <img class="fp-divider" src="images/ChatGPT_Image_Jul_5_.png" alt=""/>
+        <p class="fp-subtitle">Select the lettering style you would love for your wedding invitation.</p>
+    </header>
+
+    <main class="fp-grid" id="fpGrid" aria-label="Wedding calligraphy font options"></main>
+
+    <div class="fp-sticky-bar" role="region" aria-label="Selected font actions">
+        <div class="fp-sticky-inner">
+            <div class="fp-selection-summary">
+                <span class="fp-selection-label">Selected Style</span>
+                <span class="fp-selection-value" id="fpSummaryText">Please tap &ldquo;Select Font&rdquo; on any card</span>
+            </div>
+            <button type="button" class="fp-copy-btn" id="fpCopyBtn" disabled>Copy Selection</button>
+        </div>
+    </div>
+
+    <script>
+        (function () {
+            "use strict";
+
+            var fonts = [
+                {
+                    num: 1,
+                    name: "Imperial Script",
+                    family: "'Imperial Script', 'ImperialScriptTilda', cursive",
+                    badge: "Current Font"
+                },
+                {
+                    num: 2,
+                    name: "Great Vibes",
+                    family: "'Great Vibes', cursive"
+                },
+                {
+                    num: 3,
+                    name: "Alex Brush",
+                    family: "'Alex Brush', cursive"
+                },
+                {
+                    num: 4,
+                    name: "Allura",
+                    family: "'Allura', cursive"
+                },
+                {
+                    num: 5,
+                    name: "Pinyon Script",
+                    family: "'Pinyon Script', cursive"
+                },
+                {
+                    num: 6,
+                    name: "Beau Rivage",
+                    family: "'Beau Rivage', cursive"
+                },
+                {
+                    num: 7,
+                    name: "Corinthia",
+                    family: "'Corinthia', cursive"
+                },
+                {
+                    num: 8,
+                    name: "Parisienne",
+                    family: "'Parisienne', cursive"
+                },
+                {
+                    num: 9,
+                    name: "Rouge Script",
+                    family: "'Rouge Script', cursive"
+                },
+                {
+                    num: 10,
+                    name: "Carattere",
+                    family: "'Carattere', cursive"
+                },
+                {
+                    num: 11,
+                    name: "MonteCarlo",
+                    family: "'MonteCarlo', cursive"
+                },
+                {
+                    num: 12,
+                    name: "Lavishly Yours",
+                    family: "'Lavishly Yours', cursive"
+                },
+                {
+                    num: 13,
+                    name: "Italianno",
+                    family: "'Italianno', cursive"
+                },
+                {
+                    num: 14,
+                    name: "Petit Formal Script",
+                    family: "'Petit Formal Script', cursive"
+                },
+                {
+                    num: 15,
+                    name: "Sacramento",
+                    family: "'Sacramento', cursive"
+                }
+            ];
+
+            var grid = document.getElementById("fpGrid");
+            var summaryText = document.getElementById("fpSummaryText");
+            var copyBtn = document.getElementById("fpCopyBtn");
+            var selectedFont = null;
+            var copyResetTimer = null;
+
+            function renderCards() {
+                var frag = document.createDocumentFragment();
+                fonts.forEach(function (f) {
+                    var card = document.createElement("article");
+                    card.className = "fp-card";
+                    card.setAttribute("data-font-num", String(f.num));
+
+                    var badgeHtml = f.badge ? '<span class="fp-badge">' + f.badge + "</span>" : "";
+
+                    card.innerHTML =
+                        '<div class="fp-card-head">' +
+                            '<div class="fp-meta">' +
+                                '<span class="fp-number">Option ' + f.num + "</span>" +
+                                '<h2 class="fp-font-name">' + f.name + "</h2>" +
+                            "</div>" +
+                            badgeHtml +
+                        "</div>" +
+                        '<div class="fp-preview" style="font-family:' + f.family + ';">' +
+                            '<div class="fp-sample-name">Mohammed Shafiq</div>' +
+                            '<div class="fp-sample-amp">&amp;</div>' +
+                            '<div class="fp-sample-name">Zulaika Wafiya</div>' +
+                        "</div>" +
+                        '<button type="button" class="fp-select-btn" aria-pressed="false">Select Font</button>';
+
+                    var btn = card.querySelector(".fp-select-btn");
+                    btn.addEventListener("click", function () {
+                        selectOption(f);
+                    });
+
+                    frag.appendChild(card);
+                });
+                grid.appendChild(frag);
+            }
+
+            function selectOption(fontObj) {
+                selectedFont = fontObj;
+
+                var cards = grid.querySelectorAll(".fp-card");
+                cards.forEach(function (c) {
+                    var isMatch = Number(c.getAttribute("data-font-num")) === fontObj.num;
+                    var btn = c.querySelector(".fp-select-btn");
+                    c.classList.toggle("is-selected", isMatch);
+                    if (btn) {
+                        btn.textContent = isMatch ? "Selected ✓" : "Select Font";
+                        btn.setAttribute("aria-pressed", isMatch ? "true" : "false");
+                    }
+                });
+
+                summaryText.textContent = "Option " + fontObj.num + " — " + fontObj.name + (fontObj.badge ? " (" + fontObj.badge + ")" : "");
+                copyBtn.disabled = false;
+                copyBtn.classList.remove("is-copied");
+                copyBtn.textContent = "Copy Selection";
+            }
+
+            function fallbackCopy(text) {
+                var ta = document.createElement("textarea");
+                ta.value = text;
+                ta.setAttribute("readonly", "");
+                ta.style.position = "fixed";
+                ta.style.top = "-9999px";
+                ta.style.opacity = "0";
+                document.body.appendChild(ta);
+                ta.select();
+                ta.setSelectionRange(0, text.length);
+                var ok = false;
+                try {
+                    ok = document.execCommand("copy");
+                } catch (err) {
+                    ok = false;
+                }
+                document.body.removeChild(ta);
+                return ok;
+            }
+
+            function showCopiedState() {
+                if (copyResetTimer) clearTimeout(copyResetTimer);
+                copyBtn.classList.add("is-copied");
+                copyBtn.textContent = "Copied! Send on WhatsApp ✓";
+                copyResetTimer = setTimeout(function () {
+                    copyBtn.classList.remove("is-copied");
+                    copyBtn.textContent = "Copy Selection";
+                }, 3000);
+            }
+
+            copyBtn.addEventListener("click", function () {
+                if (!selectedFont) return;
+                var msg = "Option " + selectedFont.num + " - " + selectedFont.name;
+                if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+                    navigator.clipboard.writeText(msg).then(showCopiedState).catch(function () {
+                        if (fallbackCopy(msg)) {
+                            showCopiedState();
+                        } else {
+                            window.prompt("Copy your selected font to send on WhatsApp:", msg);
+                        }
+                    });
+                } else if (fallbackCopy(msg)) {
+                    showCopiedState();
+                } else {
+                    window.prompt("Copy your selected font to send on WhatsApp:", msg);
+                }
+            });
+
+            renderCards();
+        })();
+    </script>
+</body>
+</html>
