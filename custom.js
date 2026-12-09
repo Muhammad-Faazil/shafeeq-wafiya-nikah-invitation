@@ -6,6 +6,7 @@
  * 3. Wedding Date Scroll Entrance (27 December 2026)
  * 4. Flip Countdown Timer (2026-12-27T11:30:00+05:30)
  * 5. Smooth Scroll Cue
+ * 6. Wedding Timeline Scroll-Synchronised Flower Animation
  */
 
 /* ============================================================
@@ -440,3 +441,60 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     }
 });
+
+/* ============================================================
+   6. WEDDING TIMELINE SCROLL-SYNCHRONISED FLOWER
+   ============================================================ */
+(function () {
+    "use strict";
+    var track = document.getElementById("tgTlTrack");
+    var flower = document.getElementById("tgTlFlower");
+    if (!track || !flower) return;
+
+    var minY = 6;
+    var bottomPad = 28;
+    var ticking = false;
+    var lastY = null;
+    var lastDeg = null;
+
+    function updateFlower() {
+        ticking = false;
+        var trackH = track.clientHeight;
+        var flowerH = flower.offsetHeight || 50;
+        var maxTravel = Math.max(0, trackH - flowerH - bottomPad - minY);
+        var vh = window.innerHeight || document.documentElement.clientHeight || 800;
+        var triggerY = vh * 0.5;
+        var rect = track.getBoundingClientRect();
+
+        var progress = maxTravel > 0 ? (triggerY - rect.top) / maxTravel : 0;
+        if (progress < 0) progress = 0;
+        if (progress > 1) progress = 1;
+
+        var y = minY + progress * maxTravel;
+        var deg = progress * 90;
+
+        if (lastY !== null && Math.abs(y - lastY) < 0.05 && Math.abs(deg - lastDeg) < 0.05) {
+            return;
+        }
+        lastY = y;
+        lastDeg = deg;
+        flower.style.transform = "translate3d(-50%, " + y.toFixed(2) + "px, 0) rotate(" + deg.toFixed(2) + "deg)";
+    }
+
+    function scheduleUpdate() {
+        if (!ticking) {
+            ticking = true;
+            requestAnimationFrame(updateFlower);
+        }
+    }
+
+    window.addEventListener("scroll", scheduleUpdate, { passive: true });
+    window.addEventListener("resize", scheduleUpdate, { passive: true });
+    window.addEventListener("orientationchange", scheduleUpdate, { passive: true });
+    window.addEventListener("load", updateFlower);
+    if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", updateFlower);
+    } else {
+        updateFlower();
+    }
+})();
