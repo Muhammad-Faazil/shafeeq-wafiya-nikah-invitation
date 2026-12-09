@@ -4,6 +4,7 @@
 @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=Rufina:wght@400&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=Ovo&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Carattere&display=swap');
 
 
 /* ============================================================
@@ -572,8 +573,8 @@ body.t-body {
 }
 
 .tg-hero-name {
-    font-family: 'NewFonts', Georgia, serif;
-    font-weight: 300;
+    font-family: 'Carattere', 'NewFonts', Georgia, serif;
+    font-weight: 400;
     font-size: 33px;
     line-height: 1.22;
     letter-spacing: 0.01em;
@@ -582,8 +583,8 @@ body.t-body {
 }
 
 .tg-hero-amp {
-    font-family: 'NewFonts', Georgia, serif;
-    font-weight: 300;
+    font-family: 'Carattere', 'NewFonts', Georgia, serif;
+    font-weight: 400;
     font-size: 22px;
     line-height: 1.1;
     color: #a68547;
@@ -791,8 +792,8 @@ body.t-body {
 }
 
 .tg-invite-couple-name {
-    font-family: 'NewFonts', Georgia, serif;
-    font-weight: 300;
+    font-family: 'Carattere', 'NewFonts', Georgia, serif;
+    font-weight: 400;
     font-size: clamp(30px, 8.2vw, 40px);
     line-height: 1.12;
     color: #a68547;
@@ -1105,8 +1106,8 @@ body.t-body {
    ============================================================ */
 .tg-closing-couple {
     text-align: center;
-    font-family: 'NewFonts', Georgia, serif;
-    font-weight: 300;
+    font-family: 'Carattere', 'NewFonts', Georgia, serif;
+    font-weight: 400;
     font-size: 28px;
     line-height: 1.15;
     color: #a68547;
